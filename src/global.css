@@ -7,7 +7,7 @@
    1. :root              — light defaults (all platforms)
    2. @media dark :root  — dark defaults; nativewind maps this to
                            Appearance.getColorScheme() on native.
-   3. :root.dark / :root.light — higher specificity for web class toggle. */
+   3. .dark / .light — higher specificity for web class toggle. */
 @layer theme {
   :root {
     --primary: #ff6b35;
@@ -57,7 +57,7 @@
     }
   }
 
-  :root.dark {
+  .dark {
     --primary: #ff6b35;
     --primary-foreground: #ffffff;
     --secondary: #f5f5f5;
@@ -80,7 +80,7 @@
     --ring: #ff6b35;
   }
 
-  :root.light {
+  .light {
     --primary: #ff6b35;
     --primary-foreground: #ffffff;
     --secondary: #111111;

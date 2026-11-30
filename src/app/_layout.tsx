@@ -20,12 +20,13 @@ export default function TabLayout() {
   }, []);
 
   return (
-    <GluestackUIProvider mode="dark">
+    <GluestackUIProvider mode="light">
       <StatusBar />
       <SafeAreaView style={{ flex: 1 }}>
         <Stack screenOptions={{ headerShown: false }}>
           <Stack.Screen name="index" />
           <Stack.Screen name="(auth)" />
+          <Stack.Screen name="(shop)" />
         </Stack>
       </SafeAreaView>
     </GluestackUIProvider>
