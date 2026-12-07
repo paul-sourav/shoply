@@ -4,7 +4,10 @@ import type { ColorValue } from "react-native";
 
 type IoniconName = ComponentProps<typeof Ionicons>["name"];
 
-const TAB_ICONS: Record<string, { active: IoniconName; inactive: IoniconName }> = {
+const TAB_ICONS: Record<
+  string,
+  { active: IoniconName; inactive: IoniconName }
+> = {
   index: { active: "home", inactive: "home-outline" },
   search: { active: "search", inactive: "search-outline" },
   category: { active: "grid", inactive: "grid-outline" },
