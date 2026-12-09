@@ -1,7 +1,7 @@
+import useProductDetails from "@/api/productDetailsApi";
 import type { Product } from "@/types/product";
 import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
-import React from "react";
 import { Pressable, Text, useColorScheme, View } from "react-native";
 
 export interface ProductCardProps {
@@ -56,9 +56,16 @@ export default function ProductCard({
   const isOutOfStock = (product.stock ?? 0) <= 0;
   const { originalPrice, saveLabel } = getPricing(price, discountPercentage);
 
+  const { mutate, data, error, isError, isPending } = useProductDetails();
+
   return (
     <Pressable
-      onPress={() => onPress?.(product)}
+      onPress={() =>
+        mutate(product.id, {
+          onSuccess: (data) => console.log("data---->", data),
+          onError: (error) => console.log("error", error),
+        })
+      }
       className={`rounded-2xl bg-card border border-border/60 p-2.5 ${className}`}
     >
       <View className="relative w-full aspect-square rounded-xl overflow-hidden bg-muted">
