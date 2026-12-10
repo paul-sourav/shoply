@@ -6,7 +6,9 @@ const useProducts = () => {
   const { data, isError, error, isLoading } = useQuery<Product[]>({
     queryKey: ["products"],
     queryFn: async () => {
-      const response = await apiClient.get<{ products: Product[] }>("/products");
+      const response = await apiClient.get<{ products: Product[] }>(
+        "/products",
+      );
       return response.data.products;
     },
   });

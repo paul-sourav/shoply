@@ -9,12 +9,11 @@ import { StatusBar } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // Keep splash screen visible until the app is ready
-SplashScreen.preventAutoHideAsync().catch(() => { });
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 const queryClient = new QueryClient();
 
 export default function TabLayout() {
-
   useEffect(() => {
     async function hideSplash() {
       await SplashScreen.hideAsync();
@@ -31,6 +30,7 @@ export default function TabLayout() {
             <Stack.Screen name="index" />
             <Stack.Screen name="(auth)" />
             <Stack.Screen name="(shop)" />
+            <Stack.Screen name="product" />
           </Stack>
         </SafeAreaView>
       </GluestackUIProvider>

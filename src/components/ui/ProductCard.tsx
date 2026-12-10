@@ -1,7 +1,8 @@
-import useProductDetails from "@/api/productDetailsApi";
 import type { Product } from "@/types/product";
+import { formatPrice, getPricing } from "@/utils/pricing";
 import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
+import { router } from "expo-router";
 import { Pressable, Text, useColorScheme, View } from "react-native";
 
 export interface ProductCardProps {
@@ -12,28 +13,6 @@ export interface ProductCardProps {
   isWishlisted?: boolean;
   isInCart?: boolean;
   className?: string;
-}
-
-function formatPrice(value: number): string {
-  return Number.isInteger(value) ? String(value) : value.toFixed(2);
-}
-
-function getPricing(price: number, discountPercentage: number) {
-  if (discountPercentage <= 0 || discountPercentage >= 100) {
-    return { originalPrice: null, saveLabel: null };
-  }
-  const originalPrice = price / (1 - discountPercentage / 100);
-  const savings = originalPrice - price;
-  if (savings < 0.01) {
-    return { originalPrice: null, saveLabel: null };
-  }
-  const formattedSavings =
-    savings >= 10 ? Math.round(savings).toString() : savings.toFixed(2);
-
-  return {
-    originalPrice,
-    saveLabel: `SAVE $${formattedSavings}`,
-  };
 }
 
 /** Reusable product card matching the app's shop grid and carousel layout. */
@@ -56,16 +35,11 @@ export default function ProductCard({
   const isOutOfStock = (product.stock ?? 0) <= 0;
   const { originalPrice, saveLabel } = getPricing(price, discountPercentage);
 
-  const { mutate, data, error, isError, isPending } = useProductDetails();
+
 
   return (
     <Pressable
-      onPress={() =>
-        mutate(product.id, {
-          onSuccess: (data) => console.log("data---->", data),
-          onError: (error) => console.log("error", error),
-        })
-      }
+      onPress={() => router.push({ pathname: "/product", params: { id: product.id } })}
       className={`rounded-2xl bg-card border border-border/60 p-2.5 ${className}`}
     >
       <View className="relative w-full aspect-square rounded-xl overflow-hidden bg-muted">
@@ -146,13 +120,12 @@ export default function ProductCard({
           e.stopPropagation();
           onAddToCart?.(product);
         }}
-        className={`mt-2.5 flex-row items-center justify-center gap-1.5 rounded-xl py-2.5 ${
-          isOutOfStock
-            ? "bg-muted/60 opacity-50"
-            : isInCart
-              ? "bg-primary/15 active:opacity-75"
-              : "bg-muted active:opacity-75"
-        }`}
+        className={`mt-2.5 flex-row items-center justify-center gap-1.5 rounded-xl py-2.5 ${isOutOfStock
+          ? "bg-muted/60 opacity-50"
+          : isInCart
+            ? "bg-primary/15 active:opacity-75"
+            : "bg-muted active:opacity-75"
+          }`}
       >
         <Ionicons
           name={isInCart ? "checkmark-circle" : "cart-outline"}
@@ -160,9 +133,8 @@ export default function ProductCard({
           color={isInCart ? "#ff6b35" : isDark ? "#f5f5f5" : "#111111"}
         />
         <Text
-          className={`text-sm font-semibold ${
-            isInCart ? "text-primary" : "text-foreground"
-          }`}
+          className={`text-sm font-semibold ${isInCart ? "text-primary" : "text-foreground"
+            }`}
         >
           {isOutOfStock ? "Out of stock" : isInCart ? "Added" : "Add"}
         </Text>

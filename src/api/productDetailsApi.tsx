@@ -1,16 +1,16 @@
-import { useMutation } from "@tanstack/react-query";
+import type { Product } from "@/types/product";
+import { useQuery } from "@tanstack/react-query";
 import apiClient from "./apiClient";
 
-const useProductDetails = () => {
-  const { data, isError, error, mutate, isPending } = useMutation({
-    mutationKey: ["productDetails"],
-    mutationFn: async (id: number) => {
-      const response = await apiClient.get(`/products/${id}`);
+const useProductDetails = (id?: string) => {
+  return useQuery<Product>({
+    queryKey: ["productDetails", id],
+    enabled: Boolean(id),
+    queryFn: async () => {
+      const response = await apiClient.get<Product>(`/products/${id}`);
       return response.data;
     },
   });
-
-  return { data, isError, error, mutate, isPending };
 };
 
 export default useProductDetails;

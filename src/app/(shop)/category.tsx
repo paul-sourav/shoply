@@ -1,10 +1,16 @@
-import { Text, View } from "react-native";
+import useCategory from "@/api/categoryApi";
+import Container from "@/components/ui/container";
+import { Text } from "react-native";
 
 const category = () => {
+  const { data, isLoading, isError, error } = useCategory();
+
+  console.log("data---category---->", data);
+
   return (
-    <View>
+    <Container>
       <Text>category</Text>
-    </View>
+    </Container>
   );
 };
 
